@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URBANA - Propuesta Conceptual</title>
+    
+    <!-- Chosen Palette: Urbana Palette (Deep Grays, Black, Off-White, with Mustard Yellow, Cobalt Blue, Burnt Orange accents) -->
+    <!-- Application Structure Plan: Se ha diseñado una aplicación de página única con desplazamiento vertical. La estructura sigue el formato de una presentación digital interactiva o "pitch deck", dividida en secciones temáticas que corresponden a la propuesta (Concepto, Moodboard, Funciones). Esta arquitectura permite al usuario experimentar el concepto visual de forma fluida y directa, en lugar de simplemente leerlo. Se utiliza un encabezado fijo para una navegación rápida, y cada sección está diseñada para ser una demostración viva de las ideas propuestas. -->
+    <!-- Visualization & Content Choices: Para traducir la propuesta, se han elegido métodos interactivos. Moodboard - Tipografías: Texto dinámico para mostrar las fuentes en uso. Moodboard - Colores: Muestras de color interactivas que alteran elementos de la UI al pasar el cursor. Moodboard - Estilo Fotográfico: Un carrusel de imágenes para visualizar el estilo. Elementos Gráficos: Animaciones sutiles con CSS para demostrar texturas y formas. Funciones del Director de Arte: Una lista limpia y clara con iconografía para una fácil asimilación. Estas elecciones hacen que la propuesta sea tangible y memorable. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Lato:wght@300;400;700&family=Montserrat:wght@700;900&family=Open+Sans:wght@300;400&family=Nothing+You+Could+Do&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #111827; /* gray-900 */
+            color: #F3F4F6; /* gray-100 */
+        }
+        .font-anton { font-family: 'Anton', sans-serif; }
+        .font-montserrat { font-family: 'Montserrat', sans-serif; }
+        .font-lato { font-family: 'Lato', sans-serif; }
+        .font-open-sans { font-family: 'Open Sans', sans-serif; }
+        .font-experimental { font-family: 'Nothing You Could Do', cursive; }
+
+        .accent-border { border-color: #F59E0B; } /* amber-500 */
+        .accent-text { color: #F59E0B; }
+        .accent-bg { background-color: #F59E0B; }
+
+        .section-title {
+            border-bottom-width: 4px;
+            transition: border-color 0.3s ease-in-out;
+        }
+        
+        .hero {
+            background-image: url('https://placehold.co/1920x1080/1a1a1a/f0f0f0?text=URBANA');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .halftone-bg {
+            background-image:
+                radial-gradient(circle at 1px 1px, rgba(255,255,255,0.1) 1px, transparent 0);
+            background-size: 10px 10px;
+        }
+        
+        .carousel-container {
+            overflow-x: hidden;
+            scroll-snap-type: x mandatory;
+        }
+        .carousel-item {
+            scroll-snap-align: center;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body class="font-lato">
+
+    <header id="header" class="bg-gray-900 bg-opacity-80 backdrop-blur-sm sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <h1 class="text-2xl md:text-3xl font-montserrat font-bold tracking-wider">URBANA</h1>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#concepto" class="hover:text-amber-400 transition-colors">Concepto</a>
+                    <a href="#moodboard" class="hover:text-amber-400 transition-colors">Moodboard</a>
+                    <a href="#funciones" class="hover:text-amber-400 transition-colors">Funciones</a>
+                </nav>
+                <button id="mobile-menu-button" class="md:hidden text-2xl">☰</button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-900">
+            <a href="#concepto" class="block text-center py-3 hover:bg-gray-800">Concepto</a>
+            <a href="#moodboard" class="block text-center py-3 hover:bg-gray-800">Moodboard</a>
+            <a href="#funciones" class="block text-center py-3 hover:bg-gray-800">Funciones</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero h-screen flex items-center justify-center text-white text-center">
+            <div class="bg-black bg-opacity-60 p-8 md:p-16 rounded-lg">
+                <h2 class="font-anton text-6xl md:text-8xl lg:text-9xl tracking-widest">URBANA</h2>
+                <p class="mt-4 text-xl md:text-2xl font-light tracking-wider">Propuesta para Edición Aniversario:</p>
+                <p class="accent-text mt-2 text-2xl md:text-3xl font-montserrat font-bold">La Ciudad y sus Creativos</p>
+            </div>
+        </section>
+
+        <!-- Concepto Visual Section -->
+        <section id="concepto" class="py-20 md:py-32">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-4xl md:text-5xl font-anton section-title accent-border inline-block pb-2 px-4">Concepto Visual</h2>
+                <p class="max-w-3xl mx-auto mt-8 text-lg md:text-xl text-gray-300">
+                    La propuesta visual para URBANA se centra en una estética **vibrante y contemporánea**, fusionando la energía cruda de la ciudad con una elegancia minimalista. Buscamos un diseño impactante y auténtico a través de maquetaciones dinámicas, fotografías con carácter y una tipografía expresiva que capture el espíritu joven y alternativo de nuestro público.
+                </p>
+            </div>
+        </section>
+
+        <!-- Moodboard Section -->
+        <section id="moodboard" class="py-20 md:py-32 bg-gray-800 halftone-bg">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl md:text-5xl font-anton section-title accent-border inline-block pb-2 px-4 mb-16 text-center w-full">Moodboard Interactivo</h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16">
+                    
+                    <!-- Tipografías -->
+                    <div class="bg-gray-900 p-8 rounded-lg shadow-2xl">
+                        <h3 class="text-3xl font-montserrat font-bold mb-6">Tipografías</h3>
+                        <p class="mb-6 text-gray-400">La selección tipográfica crea una jerarquía clara: titulares audaces, acentos con personalidad y textos legibles.</p>
+                        <div class="space-y-6">
+                            <div>
+                                <p class="font-montserrat text-lg accent-text">Titulares (Montserrat / Anton)</p>
+                                <p class="font-anton text-4xl">IMPACTO URBANO</p>
+                            </div>
+                            <div>
+                                <p class="font-montserrat text-lg accent-text">Acentos (Experimental)</p>
+                                <p class="font-experimental text-4xl">Creatividad en cada trazo.</p>
+                            </div>
+                            <div>
+                                <p class="font-montserrat text-lg accent-text">Cuerpo de Texto (Lato / Open Sans)</p>
+                                <p class="font-open-sans text-base leading-relaxed text-gray-300">Este es un párrafo de ejemplo que muestra la legibilidad del cuerpo de texto, diseñado para una lectura cómoda y fluida en artículos extensos.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Colores -->
+                    <div class="bg-gray-900 p-8 rounded-lg shadow-2xl">
+                        <h3 class="text-3xl font-montserrat font-bold mb-6">Paleta de Colores</h3>
+                        <p class="mb-6 text-gray-400">Una base neutra y sobria, inspirada en el entorno urbano, que se activa con acentos vibrantes. Pasa el cursor sobre los acentos para verlos en acción.</p>
+                        <div class="space-y-4">
+                            <p class="font-montserrat text-lg accent-text">Base</p>
+                            <div class="flex flex-wrap gap-4">
+                                <div class="w-20 h-20 rounded bg-gray-900 border-2 border-gray-700 flex items-center justify-center"><span class="text-xs">#111827</span></div>
+                                <div class="w-20 h-20 rounded bg-gray-700 flex items-center justify-center"><span class="text-xs">#374151</span></div>
+                                <div class="w-20 h-20 rounded bg-gray-200 flex items-center justify-center text-black"><span class="text-xs">#E5E7EB</span></div>
+                            </div>
+                            <p class="font-montserrat text-lg accent-text mt-6">Acentos</p>
+                            <div class="flex flex-wrap gap-4" id="color-palette">
+                                <div class="w-20 h-20 rounded bg-amber-500 cursor-pointer color-swatch" data-color="#F59E0B"></div>
+                                <div class="w-20 h-20 rounded bg-blue-600 cursor-pointer color-swatch" data-color="#2563EB"></div>
+                                <div class="w-20 h-20 rounded bg-orange-600 cursor-pointer color-swatch" data-color="#EA580C"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Estilo Fotográfico -->
+                    <div class="bg-gray-900 p-8 rounded-lg shadow-2xl lg:col-span-2">
+                        <h3 class="text-3xl font-montserrat font-bold mb-6">Estilo Fotográfico</h3>
+                        <p class="mb-6 text-gray-400">Fotografía documental con carácter, retratos expresivos y perspectivas urbanas dramáticas que capturan la esencia de la ciudad y sus creativos.</p>
+                        <div class="relative">
+                            <div id="carousel" class="carousel-container flex w-full rounded-lg">
+                                <div class="carousel-item w-full">
+                                    <img src="https://placehold.co/1200x600/1a1a1a/f0f0f0?text=Retrato+Expresivo+con+Contraluz" alt="Retrato expresivo de un artista" class="w-full h-auto object-cover rounded-lg">
+                                </div>
+                                <div class="carousel-item w-full">
+                                    <img src="https://placehold.co/1200x600/5a5a5a/ffffff?text=Perspectiva+Urbana+Dramática" alt="Arquitectura urbana" class="w-full h-auto object-cover rounded-lg">
+                                </div>
+                                <div class="carousel-item w-full">
+                                    <img src="https://placehold.co/1200x600/333333/eeeeee?text=Fotografía+Documental+de+Calle" alt="Escena callejera" class="w-full h-auto object-cover rounded-lg">
+                                </div>
+                            </div>
+                            <button id="prevBtn" class="absolute top-1/2 left-4 -translate-y-1/2 bg-black bg-opacity-50 text-white p-2 rounded-full">‹</button>
+                            <button id="nextBtn" class="absolute top-1/2 right-4 -translate-y-1/2 bg-black bg-opacity-50 text-white p-2 rounded-full">›</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Funciones Director de Arte -->
+        <section id="funciones" class="py-20 md:py-32">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl md:text-5xl font-anton section-title accent-border inline-block pb-2 px-4 mb-16 text-center w-full">Funciones del Director de Arte</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    
+                    <div class="bg-gray-800 p-6 rounded-lg text-center transform hover:scale-105 transition-transform">
+                        <span class="text-5xl accent-text">①</span>
+                        <h3 class="font-montserrat text-xl font-bold mt-4 mb-2">Dirección Artística</h3>
+                        <p class="text-gray-400">Establecer y mantener la línea gráfica general de la edición, desde la conceptualización hasta la maquetación final.</p>
+                    </div>
+
+                    <div class="bg-gray-800 p-6 rounded-lg text-center transform hover:scale-105 transition-transform">
+                        <span class="text-5xl accent-text">②</span>
+                        <h3 class="font-montserrat text-xl font-bold mt-4 mb-2">Coordinación Editorial</h3>
+                        <p class="text-gray-400">Asegurar que el contenido visual potencie los artículos y entrevistas, traduciendo narrativas a experiencias visuales.</p>
+                    </div>
+
+                    <div class="bg-gray-800 p-6 rounded-lg text-center transform hover:scale-105 transition-transform">
+                        <span class="text-5xl accent-text">③</span>
+                        <h3 class="font-montserrat text-xl font-bold mt-4 mb-2">Producción Gráfica</h3>
+                        <p class="text-gray-400">Gestionar la producción de todo el material: sesiones de fotos, ilustraciones y control de calidad del retoque digital.</p>
+                    </div>
+
+                    <div class="bg-gray-800 p-6 rounded-lg text-center transform hover:scale-105 transition-transform">
+                        <span class="text-5xl accent-text">④</span>
+                        <h3 class="font-montserrat text-xl font-bold mt-4 mb-2">Supervisión de Diseño</h3>
+                        <p class="text-gray-400">Prestar atención a la jerarquía visual, el uso del espacio en blanco, la legibilidad y la integración de elementos gráficos para optimizar la experiencia de lectura.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <footer class="bg-gray-900 border-t border-gray-800 py-8">
+        <div class="container mx-auto px-6 text-center text-gray-500">
+            <p class="font-montserrat text-lg">URBANA</p>
+            <p class="text-sm mt-2">Propuesta Conceptual Interactiva. 2025.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // Close mobile menu on link click
+            mobileMenu.addEventListener('click', (e) => {
+                if (e.target.tagName === 'A') {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+
+            // Sticky header transparency
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('py-2');
+                    header.classList.remove('py-4');
+                } else {
+                    header.classList.add('py-4');
+                    header.classList.remove('py-2');
+                }
+            });
+
+            // Interactive Color Palette
+            const colorSwatches = document.querySelectorAll('.color-swatch');
+            const elementsToAccent = document.querySelectorAll('.section-title');
+            const originalBorderColor = '#F59E0B'; // amber-500
+
+            colorSwatches.forEach(swatch => {
+                swatch.addEventListener('mouseover', () => {
+                    const newColor = swatch.dataset.color;
+                    elementsToAccent.forEach(el => {
+                        el.style.borderColor = newColor;
+                    });
+                });
+
+                swatch.addEventListener('mouseout', () => {
+                    elementsToAccent.forEach(el => {
+                        el.style.borderColor = originalBorderColor;
+                    });
+                });
+            });
+
+            // Image Carousel
+            const carousel = document.getElementById('carousel');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            let currentIndex = 0;
+            const items = carousel.querySelectorAll('.carousel-item');
+            const totalItems = items.length;
+
+            function updateCarousel() {
+                const offset = -currentIndex * 100;
+                carousel.style.transform = `translateX(${offset}%)`;
+            }
+            
+            // To make the transition smooth, we need to add a transition style to the carousel element
+            carousel.style.transition = 'transform 0.5s ease-in-out';
+
+            nextBtn.addEventListener('click', () => {
+                currentIndex = (currentIndex + 1) % totalItems;
+                updateCarousel();
+            });
+
+            prevBtn.addEventListener('click', () => {
+                currentIndex = (currentIndex - 1 + totalItems) % totalItems;
+                updateCarousel();
+            });
+        });
+    </script>
+</body>
+</html>
